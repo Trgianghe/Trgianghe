@@ -991,7 +991,7 @@ function buildReadme() {
 </picture>`;
 
   const linkBtns = config.links
-    .map((l) => `<a href="${l.url}">${pic(`link-${l.id}`, `${l.label} — ${l.value}`, '49%')}</a>`);
+    .map((l) => `<a href="${l.url}">${pic(`link-${l.id}`, `${l.label} — ${l.value}`, '49.5%')}</a>`);
 
   return `<div align="center">
 
@@ -1001,8 +1001,8 @@ ${pic('about', 'About — git log', '100%')}
 
 ${pic('stack', 'VIBECODE', '100%')}
 
-${pic('stats', 'GitHub Stats', '49%')}
-${pic('languages', 'Languages Breakdown', '49%')}
+${pic('stats', 'GitHub Stats', '49.5%')}
+${pic('languages', 'Languages Breakdown', '49.5%')}
 
 ${pic('streak', 'Contribution Streak', '100%')}
 

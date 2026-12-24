@@ -111,8 +111,9 @@
   <main class="readme" id="readme"></main>
 
   <script>
+    const v = Date.now();
     function img(name, alt, mode) {
-      return `<img src="profile/cards/${name}-${mode}.svg" alt="${alt}" />`;
+      return `<img src="profile/cards/${name}-${mode}.svg?v=${v}" alt="${alt}" />`;
     }
     function setMode(mode) {
       document.body.classList.toggle('light', mode === 'light');
