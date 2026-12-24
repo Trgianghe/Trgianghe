@@ -132,8 +132,16 @@ function buildFontFaceCss(chars) {
   });
 }
 
-function getIconSvgInner(iconKey, fill, bg = '#111214') {
+function getIconSvgInner(iconKey, fill, bg = '#111214', mode = 'dark', colorful = false) {
   if (iconKey === 'codex') {
+    if (colorful) {
+      const gid = `codexGrad-${mode}`;
+      return `<defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#B09EFF"/><stop offset="50%" stop-color="#6A7BFF"/><stop offset="100%" stop-color="#2D4BFF"/></linearGradient></defs><g>
+      <path fill="url(#${gid})" d="M8.6 4.8C10.1 2.9 13.1 2.9 14.8 4.6C17.0 4.0 19.3 5.5 19.5 7.9C21.3 9.3 21.4 12.1 19.8 13.8C20.1 16.0 18.4 18.1 16.1 18.2C14.7 20.1 11.8 20.4 10.0 18.9C7.8 19.6 5.4 18.2 5.0 15.9C3.1 14.6 2.8 11.8 4.4 10.0C4.0 7.7 5.6 5.5 8.0 5.3C8.2 5.1 8.4 4.9 8.6 4.8Z"/>
+      <path d="M8.2 9.4L11.0 11.8L8.2 14.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="12.6" y1="14.2" x2="15.9" y2="14.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    </g>`;
+    }
     return `<g>
       <path fill="${fill}" d="M8.6 4.8C10.1 2.9 13.1 2.9 14.8 4.6C17.0 4.0 19.3 5.5 19.5 7.9C21.3 9.3 21.4 12.1 19.8 13.8C20.1 16.0 18.4 18.1 16.1 18.2C14.7 20.1 11.8 20.4 10.0 18.9C7.8 19.6 5.4 18.2 5.0 15.9C3.1 14.6 2.8 11.8 4.4 10.0C4.0 7.7 5.6 5.5 8.0 5.3C8.2 5.1 8.4 4.9 8.6 4.8Z"/>
       <path d="M8.2 9.4L11.0 11.8L8.2 14.2" fill="none" stroke="${bg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -141,7 +149,15 @@ function getIconSvgInner(iconKey, fill, bg = '#111214') {
     </g>`;
   }
   if (iconKey === 'antigravity') {
+    if (colorful) {
+      const gid = `agyGrad-${mode}`;
+      return `<defs><linearGradient id="${gid}" x1="15%" y1="90%" x2="80%" y2="10%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="35%" stop-color="#22C55E"/><stop offset="62%" stop-color="#FACC15"/><stop offset="85%" stop-color="#F97316"/><stop offset="100%" stop-color="#EF4444"/></linearGradient><radialGradient id="agyBot-${mode}" cx="50%" cy="88%" r="55%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.95"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></radialGradient></defs><path fill="url(#${gid})" d="M12 3.2C9.2 3.2 8.1 7.6 6.8 11.8C5.6 15.6 4.2 17.7 3.4 19.1C2.9 20.0 3.9 20.9 4.9 20.2C7.1 18.7 9.1 13.9 12 13.9C14.9 13.9 16.9 18.7 19.1 20.2C20.1 20.9 21.1 20.0 20.6 19.1C19.8 17.7 18.4 15.6 17.2 11.8C15.9 7.6 14.8 3.2 12 3.2Z"/><path fill="url(#agyBot-${mode})" d="M12 3.2C9.2 3.2 8.1 7.6 6.8 11.8C5.6 15.6 4.2 17.7 3.4 19.1C2.9 20.0 3.9 20.9 4.9 20.2C7.1 18.7 9.1 13.9 12 13.9C14.9 13.9 16.9 18.7 19.1 20.2C20.1 20.9 21.1 20.0 20.6 19.1C19.8 17.7 18.4 15.6 17.2 11.8C15.9 7.6 14.8 3.2 12 3.2Z"/>`;
+    }
     return `<path fill="${fill}" d="M12 3.2C9.2 3.2 8.1 7.6 6.8 11.8C5.6 15.6 4.2 17.7 3.4 19.1C2.9 20.0 3.9 20.9 4.9 20.2C7.1 18.7 9.1 13.9 12 13.9C14.9 13.9 16.9 18.7 19.1 20.2C20.1 20.9 21.1 20.0 20.6 19.1C19.8 17.7 18.4 15.6 17.2 11.8C15.9 7.6 14.8 3.2 12 3.2Z"/>`;
+  }
+  if (iconKey === 'siClaude' && colorful) {
+    const icon = simpleIcons.siClaude;
+    return `<path d="${icon.path}" fill="#D97757"/>`;
   }
   if (iconKey === 'vscode') {
     return `<g transform="scale(1.0)" fill="none" stroke="${fill}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 3.2L8.1 12l9.4 8.8 3.3-1.6V4.8l-3.3-1.6z"/><path d="M8.1 12L4.2 8.9 2.7 10v4l1.5 1.1L8.1 12z"/><path d="M17.5 3.2v17.6"/></g>`;
@@ -549,7 +565,7 @@ async function renderStack(mode, t) {
     const x = padX + col * (tileW + gap);
     const y = startY + row * (tileH + gap);
     const delay = (idx * 0.1).toFixed(2);
-    const iconSvg = getIconSvgInner(tool.icon, t.text, t.card);
+    const iconSvg = getIconSvgInner(tool.icon, t.text, t.card, mode, isCompact);
     if (isCompact) {
       tilesSvg += `
         <g class="tile" style="animation-delay:${delay}s">
