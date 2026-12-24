@@ -133,6 +133,12 @@ function buildFontFaceCss(chars) {
 }
 
 function getIconSvgInner(iconKey, fill) {
+  if (iconKey === 'codex') {
+    return `<g fill="none" stroke="${fill}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L20.2 7.25v9.5L12 21.5 3.8 16.75v-9.5L12 2.5z"/><path d="M9.6 9.6L7.4 12l2.2 2.4"/><path d="M14.4 9.6L16.6 12l-2.2 2.4"/><path d="M12.8 8.6l-1.6 6.8"/></g>`;
+  }
+  if (iconKey === 'antigravity') {
+    return `<g fill="none" stroke="${fill}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2L4.2 19.2c-.3.6.3 1.2.9.9L12 16.4l6.9 3.7c.6.3 1.2-.3.9-.9L12 3.2z"/><path d="M12 8.2v8.2"/></g>`;
+  }
   if (iconKey === 'vscode') {
     return `<g transform="scale(1.0)" fill="none" stroke="${fill}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 3.2L8.1 12l9.4 8.8 3.3-1.6V4.8l-3.3-1.6z"/><path d="M8.1 12L4.2 8.9 2.7 10v4l1.5 1.1L8.1 12z"/><path d="M17.5 3.2v17.6"/></g>`;
   }
@@ -516,16 +522,20 @@ async function renderAbout(mode, t) {
 
 async function renderStack(mode, t) {
   const W = 1280;
-  const H = 310;
   const tools = config.stack.slice(0, 16);
-  const textUsed = 'STACK TOOLS ' + tools.map((x) => x.name).join(' ');
+  const titleLabel = (config.stackTitle || 'STACK').toUpperCase();
+  const isCompact = tools.length <= 4;
+  const H = isCompact ? 196 : 310;
+  const textUsed =
+    `${titleLabel} TOOLS tools ` +
+    tools.map((x) => `${x.name} ${x.subtitle || ''}`).join(' ');
   const fontCss = await buildFontFaceCss(textUsed);
 
-  const cols = 8;
+  const cols = isCompact ? Math.max(1, tools.length) : 8;
   const padX = 42;
-  const gap = 14;
+  const gap = isCompact ? 16 : 14;
   const tileW = Math.floor((W - padX * 2 - gap * (cols - 1)) / cols);
-  const tileH = 98;
+  const tileH = isCompact ? 92 : 98;
   const startY = 82;
 
   let tilesSvg = '';
@@ -534,16 +544,29 @@ async function renderStack(mode, t) {
     const row = Math.floor(idx / cols);
     const x = padX + col * (tileW + gap);
     const y = startY + row * (tileH + gap);
-    const delay = (idx * 0.08).toFixed(2);
-    const cx = x + tileW / 2;
+    const delay = (idx * 0.1).toFixed(2);
     const iconSvg = getIconSvgInner(tool.icon, t.text);
-    tilesSvg += `
-      <g class="tile" style="animation-delay:${delay}s">
-        <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="12" fill="${t.panel}" stroke="${t.border}" stroke-width="1"/>
-        <svg x="${cx - 16}" y="${y + 20}" width="32" height="32" viewBox="0 0 24 24">${iconSvg}</svg>
-        <text x="${cx}" y="${y + 76}" text-anchor="middle" font-family="JBMono, monospace" font-size="12" fill="${t.text}">${escapeXml(tool.name)}</text>
-      </g>
-    `;
+    if (isCompact) {
+      tilesSvg += `
+        <g class="tile" style="animation-delay:${delay}s">
+          <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.panel}" stroke="${t.border}" stroke-width="1"/>
+          <rect x="${x + 20}" y="${y + 20}" width="52" height="52" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
+          <svg x="${x + 32}" y="${y + 32}" width="28" height="28" viewBox="0 0 24 24">${iconSvg}</svg>
+          <text x="${x + 90}" y="${y + 43}" font-family="JBMono, monospace" font-size="18" font-weight="700" fill="${t.text}">${escapeXml(tool.name)}</text>
+          <text x="${x + 90}" y="${y + 65}" font-family="JBMono, monospace" font-size="12" fill="${t.muted}">${escapeXml(tool.subtitle || 'AI tool')}</text>
+          <rect x="${x + tileW - 30}" y="${y + 40}" width="10" height="10" rx="2.5" fill="${t.squares[4]}"/>
+        </g>
+      `;
+    } else {
+      const cx = x + tileW / 2;
+      tilesSvg += `
+        <g class="tile" style="animation-delay:${delay}s">
+          <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="12" fill="${t.panel}" stroke="${t.border}" stroke-width="1"/>
+          <svg x="${cx - 16}" y="${y + 20}" width="32" height="32" viewBox="0 0 24 24">${iconSvg}</svg>
+          <text x="${cx}" y="${y + 76}" text-anchor="middle" font-family="JBMono, monospace" font-size="12" fill="${t.text}">${escapeXml(tool.name)}</text>
+        </g>
+      `;
+    }
   });
 
   const css = `
@@ -552,24 +575,23 @@ async function renderStack(mode, t) {
       opacity: 1;
       transform-box: fill-box;
       transform-origin: center;
-      animation: tileFlip 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: tileFlip 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes tileFlip {
-      0% { opacity: 0; transform: scaleY(0.15) translateY(8px); }
-      10%, 84% { opacity: 1; transform: scaleY(1) translateY(0); }
-      94%, 100% { opacity: 0; transform: scaleY(0.15) translateY(8px); }
+      0%, 76%, 94%, 100% { opacity: 1; transform: scaleY(1) translateY(0); }
+      83%, 87% { opacity: 0.25; transform: scaleY(0.85) translateY(4px); }
     }
   `;
 
   const body = `
     <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
-    <text x="42" y="46" font-family="JBMono, monospace" font-size="12" font-weight="700" fill="${t.muted}" letter-spacing="1.6">STACK</text>
+    <text x="42" y="46" font-family="JBMono, monospace" font-size="12" font-weight="700" fill="${t.muted}" letter-spacing="1.6">${escapeXml(titleLabel)}</text>
     <text x="${W - 42}" y="46" text-anchor="end" font-family="JBMono, monospace" font-size="12" fill="${t.muted}">${tools.length} tools</text>
     <line x1="42" y1="62" x2="${W - 42}" y2="62" stroke="${t.border}" stroke-width="1"/>
     ${tilesSvg}
   `;
 
-  return wrapSvg({ width: W, height: H, title: 'Tech Stack', css, body });
+  return wrapSvg({ width: W, height: H, title: titleLabel, css, body });
 }
 
 async function renderStats(mode, t, gh) {

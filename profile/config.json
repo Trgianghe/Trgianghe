@@ -22,23 +22,11 @@
       "date": "2024"
     }
   ],
+  "stackTitle": "VIBECODE",
   "stack": [
-    { "name": "JavaScript", "icon": "siJavascript" },
-    { "name": "TypeScript", "icon": "siTypescript" },
-    { "name": "HTML5", "icon": "siHtml5" },
-    { "name": "CSS", "icon": "siCss" },
-    { "name": "React", "icon": "siReact" },
-    { "name": "Next.js", "icon": "siNextdotjs" },
-    { "name": "Node.js", "icon": "siNodedotjs" },
-    { "name": "Python", "icon": "siPython" },
-    { "name": "Tailwind", "icon": "siTailwindcss" },
-    { "name": "Vite", "icon": "siVite" },
-    { "name": "Git", "icon": "siGit" },
-    { "name": "GitHub", "icon": "siGithub" },
-    { "name": "Docker", "icon": "siDocker" },
-    { "name": "Linux", "icon": "siLinux" },
-    { "name": "Figma", "icon": "siFigma" },
-    { "name": "VS Code", "icon": "vscode" }
+    { "name": "Codex", "subtitle": "OpenAI", "icon": "codex" },
+    { "name": "Antigravity", "subtitle": "Google", "icon": "antigravity" },
+    { "name": "Claude Code", "subtitle": "Anthropic", "icon": "siClaude" }
   ],
   "projects": [
     {
