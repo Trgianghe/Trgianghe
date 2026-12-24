@@ -577,13 +577,6 @@ async function renderStack(mode, t) {
     ${fontCss}
     .tile {
       opacity: 1;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: tileFlip 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-    @keyframes tileFlip {
-      0%, 76%, 94%, 100% { opacity: 1; transform: scaleY(1) translateY(0); }
-      83%, 87% { opacity: 0.25; transform: scaleY(0.85) translateY(4px); }
     }
   `;
 
