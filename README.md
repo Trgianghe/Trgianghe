@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
@@ -21,12 +21,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
-  <img alt="GitHub Stats" src="profile/cards/stats-dark.svg" width="49%" />
+  <img alt="GitHub Stats" src="profile/cards/stats-dark.svg" width="49.5%" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
-  <img alt="Languages Breakdown" src="profile/cards/languages-dark.svg" width="49%" />
+  <img alt="Languages Breakdown" src="profile/cards/languages-dark.svg" width="49.5%" />
 </picture>
 
 <picture>
@@ -38,12 +38,12 @@
 <a href="https://github.com/Trgianghe"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg" />
-  <img alt="GitHub — github.com/Trgianghe" src="profile/cards/link-github-dark.svg" width="49%" />
+  <img alt="GitHub — github.com/Trgianghe" src="profile/cards/link-github-dark.svg" width="49.5%" />
 </picture></a>
 <a href="mailto:truonggiang20vn@gmail.com"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-email-light.svg" />
-  <img alt="Gmail — truonggiang20vn@gmail.com" src="profile/cards/link-email-dark.svg" width="49%" />
+  <img alt="Gmail — truonggiang20vn@gmail.com" src="profile/cards/link-email-dark.svg" width="49.5%" />
 </picture></a>
 
 <picture>
