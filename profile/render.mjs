@@ -132,12 +132,16 @@ function buildFontFaceCss(chars) {
   });
 }
 
-function getIconSvgInner(iconKey, fill) {
+function getIconSvgInner(iconKey, fill, bg = '#111214') {
   if (iconKey === 'codex') {
-    return `<g fill="none" stroke="${fill}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L20.2 7.25v9.5L12 21.5 3.8 16.75v-9.5L12 2.5z"/><path d="M9.6 9.6L7.4 12l2.2 2.4"/><path d="M14.4 9.6L16.6 12l-2.2 2.4"/><path d="M12.8 8.6l-1.6 6.8"/></g>`;
+    return `<g>
+      <path fill="${fill}" d="M8.6 4.8C10.1 2.9 13.1 2.9 14.8 4.6C17.0 4.0 19.3 5.5 19.5 7.9C21.3 9.3 21.4 12.1 19.8 13.8C20.1 16.0 18.4 18.1 16.1 18.2C14.7 20.1 11.8 20.4 10.0 18.9C7.8 19.6 5.4 18.2 5.0 15.9C3.1 14.6 2.8 11.8 4.4 10.0C4.0 7.7 5.6 5.5 8.0 5.3C8.2 5.1 8.4 4.9 8.6 4.8Z"/>
+      <path d="M8.2 9.4L11.0 11.8L8.2 14.2" fill="none" stroke="${bg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="12.6" y1="14.2" x2="15.9" y2="14.2" stroke="${bg}" stroke-width="2" stroke-linecap="round"/>
+    </g>`;
   }
   if (iconKey === 'antigravity') {
-    return `<g fill="none" stroke="${fill}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2L4.2 19.2c-.3.6.3 1.2.9.9L12 16.4l6.9 3.7c.6.3 1.2-.3.9-.9L12 3.2z"/><path d="M12 8.2v8.2"/></g>`;
+    return `<path fill="${fill}" d="M12 3.2C9.2 3.2 8.1 7.6 6.8 11.8C5.6 15.6 4.2 17.7 3.4 19.1C2.9 20.0 3.9 20.9 4.9 20.2C7.1 18.7 9.1 13.9 12 13.9C14.9 13.9 16.9 18.7 19.1 20.2C20.1 20.9 21.1 20.0 20.6 19.1C19.8 17.7 18.4 15.6 17.2 11.8C15.9 7.6 14.8 3.2 12 3.2Z"/>`;
   }
   if (iconKey === 'vscode') {
     return `<g transform="scale(1.0)" fill="none" stroke="${fill}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 3.2L8.1 12l9.4 8.8 3.3-1.6V4.8l-3.3-1.6z"/><path d="M8.1 12L4.2 8.9 2.7 10v4l1.5 1.1L8.1 12z"/><path d="M17.5 3.2v17.6"/></g>`;
@@ -545,7 +549,7 @@ async function renderStack(mode, t) {
     const x = padX + col * (tileW + gap);
     const y = startY + row * (tileH + gap);
     const delay = (idx * 0.1).toFixed(2);
-    const iconSvg = getIconSvgInner(tool.icon, t.text);
+    const iconSvg = getIconSvgInner(tool.icon, t.text, t.card);
     if (isCompact) {
       tilesSvg += `
         <g class="tile" style="animation-delay:${delay}s">
