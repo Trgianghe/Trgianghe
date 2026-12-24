@@ -253,10 +253,13 @@ function wrapSvg({ width, height, title, css, body }) {
 </svg>`;
 }
 
+const AV_COLS = 30;
+const AV_ROWS = 40;
+
 async function readAvatarGrid() {
   const avatarPath = path.join(rootDir, config.avatar);
   const { data, info } = await sharp(avatarPath)
-    .resize(40, 40, { fit: 'cover', position: 'centre' })
+    .resize(AV_COLS, AV_ROWS, { fit: 'cover', position: 'centre' })
     .grayscale()
     .normalize()
     .raw()
@@ -288,46 +291,48 @@ function quantizeAvatar(lum, mode) {
 
 async function renderHeader(mode, t, avatarPixels) {
   const W = 1280;
-  const H = 420;
-  const textUsed = `${config.displayName} ${config.role} ${config.location} @${config.username} // READY`;
+  const H = 400;
+  const handleLabel = `@${config.username.toUpperCase()}  //  GITHUB PROFILE`;
+  const textUsed = `${config.displayName} ${config.role} ${config.location} ${handleLabel} READY`;
   const fontCss = await buildFontFaceCss(textUsed);
   const rng = mulberry32(mode === 'dark' ? 42 : 43);
 
-  // Left: 40x40 portrait grid
-  const avSize = 336;
-  const avX = 42;
-  const avY = Math.round((H - avSize) / 2);
-  const avCell = 7;
-  const avGap = 1.4;
-  const step = avSize / 40;
+  // Left: 30x40 full-body portrait grid (exact 3:4 aspect, compact & well-proportioned)
+  const step = 8;
+  const avW = AV_COLS * step; // 240
+  const avH = AV_ROWS * step; // 320
+  const avX = 52;
+  const avY = Math.round((H - avH) / 2);
+  const avCell = 6.6;
+  const avGap = (step - avCell) / 2;
 
   let avatarRects = '';
-  for (let y = 0; y < 40; y++) {
-    for (let x = 0; x < 40; x++) {
+  for (let y = 0; y < AV_ROWS; y++) {
+    for (let x = 0; x < AV_COLS; x++) {
       const level = quantizeAvatar(avatarPixels[y][x], mode);
-      const cx = (avX + x * step + avGap / 2).toFixed(2);
-      const cy = (avY + y * step + avGap / 2).toFixed(2);
+      const cx = (avX + x * step + avGap).toFixed(2);
+      const cy = (avY + y * step + avGap).toFixed(2);
       const fill = t.avatarShades[level];
-      const wave = ((x + y) / 78) * 1.1;
+      const wave = ((x + y) / (AV_COLS + AV_ROWS)) * 0.9;
       const delay = wave.toFixed(2);
-      avatarRects += `<rect class="av" x="${cx}" y="${cy}" width="${avCell}" height="${avCell}" rx="1.6" fill="${fill}" style="animation-delay:${delay}s"/>`;
+      avatarRects += `<rect class="av" x="${cx}" y="${cy}" width="${avCell}" height="${avCell}" rx="1.5" fill="${fill}" style="animation-delay:${delay}s"/>`;
     }
   }
 
-  // Right: Pixel name grid
+  // Right: Pixel name grid (aligned cleanly with label & role underneath)
   const nameUpper = config.displayName.toUpperCase();
   const charCols = 5;
   const charGap = 1;
   const cols = nameUpper.length * (charCols + charGap) - charGap;
   const rows = 7;
-  const gridLeft = 428;
-  const availW = W - gridLeft - 52;
-  const cellPitch = Math.floor(Math.min(availW / cols, 19));
+  const gridLeft = 360;
+  const availW = W - gridLeft - 56;
+  const cellPitch = Math.floor(Math.min(availW / cols, 17));
   const cellSize = Math.max(7, cellPitch - 2.6);
   const gridW = cols * cellPitch;
   const gridH = rows * cellPitch;
   const gridX = gridLeft + Math.round((availW - gridW) / 2);
-  const gridY = 104;
+  const gridY = 108;
 
   const litSet = new Set();
   for (let ci = 0; ci < nameUpper.length; ci++) {
@@ -342,73 +347,64 @@ async function renderHeader(mode, t, avatarPixels) {
     }
   }
 
-  // Subtle ambient background frame rows (1 above, 1 below)
   let nameRects = '';
   for (let r = -1; r <= rows; r++) {
     for (let c = 0; c < cols; c++) {
       const isLit = r >= 0 && r < rows && litSet.has(`${c},${r}`);
       const x = (gridX + c * cellPitch).toFixed(1);
       const y = (gridY + r * cellPitch).toFixed(1);
-      const delay = ((c / cols) * 1.4 + rng() * 0.2).toFixed(2);
+      const delay = ((c / cols) * 1.1 + rng() * 0.15).toFixed(2);
       const idleShade = t.squares[Math.floor(rng() * 3)];
       if (isLit) {
-        nameRects += `<rect class="px-on" x="${x}" y="${y}" width="${cellSize.toFixed(1)}" height="${cellSize.toFixed(1)}" rx="2.4" fill="${t.squares[4]}" style="--idle:${idleShade};animation-delay:${delay}s"/>`;
+        nameRects += `<rect class="px-on" x="${x}" y="${y}" width="${cellSize.toFixed(1)}" height="${cellSize.toFixed(1)}" rx="2.3" fill="${t.squares[4]}" style="--idle:${idleShade};animation-delay:${delay}s"/>`;
       } else {
-        const bgOp = r < 0 || r >= rows ? '0.45' : '0.72';
-        nameRects += `<rect class="px-bg" x="${x}" y="${y}" width="${cellSize.toFixed(1)}" height="${cellSize.toFixed(1)}" rx="2.4" fill="${t.squares[0]}" opacity="${bgOp}" style="animation-delay:${delay}s"/>`;
+        const bgOp = r < 0 || r >= rows ? '0.40' : '0.68';
+        nameRects += `<rect class="px-bg" x="${x}" y="${y}" width="${cellSize.toFixed(1)}" height="${cellSize.toFixed(1)}" rx="2.3" fill="${t.squares[0]}" opacity="${bgOp}" style="animation-delay:${delay}s"/>`;
       }
     }
   }
 
-  const infoY = gridY + gridH + 56;
+  const infoY = gridY + gridH + 54;
   const css = `
     ${fontCss}
     .av {
       opacity: 1;
       transform-box: fill-box;
       transform-origin: center;
-      animation: avCycle 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: avCycle 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes avCycle {
-      0% { opacity: 0.08; transform: scale(0.5); }
-      14%, 82% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0.08; transform: scale(0.5); }
+      0%, 76%, 94%, 100% { opacity: 1; transform: scale(1); }
+      83%, 87% { opacity: 0.28; transform: scale(0.75); }
     }
     .px-on {
       fill: ${t.squares[4]};
       transform-box: fill-box;
       transform-origin: center;
-      animation: pxBuild 12s ease-in-out infinite;
+      animation: pxBuild 14s ease-in-out infinite;
     }
     @keyframes pxBuild {
-      0% { opacity: 0.35; fill: var(--idle); transform: scale(0.85); }
-      16%, 82% { opacity: 1; fill: ${t.squares[4]}; transform: scale(1); }
-      93%, 100% { opacity: 0.35; fill: var(--idle); transform: scale(0.85); }
+      0%, 76%, 94%, 100% { opacity: 1; fill: ${t.squares[4]}; transform: scale(1); }
+      83%, 87% { opacity: 0.38; fill: var(--idle); transform: scale(0.86); }
     }
     .px-bg {
-      animation: pxDim 12s ease-in-out infinite;
+      animation: pxDim 14s ease-in-out infinite;
     }
     @keyframes pxDim {
-      0% { opacity: 0.9; }
-      18%, 82% { opacity: 0.52; }
-      94%, 100% { opacity: 0.9; }
+      0%, 76%, 94%, 100% { opacity: 0.56; }
+      84% { opacity: 0.9; }
     }
     .sweep {
-      animation: sweepMove 12s ease-in-out infinite;
+      animation: sweepMove 14s ease-in-out infinite;
     }
     @keyframes sweepMove {
-      0%, 18% { transform: translateX(-220px); opacity: 0; }
-      24% { opacity: 0.9; }
-      38% { transform: translateX(${gridW + 220}px); opacity: 0; }
+      0%, 10% { transform: translateX(-220px); opacity: 0; }
+      16% { opacity: 0.85; }
+      32% { transform: translateX(${gridW + 220}px); opacity: 0; }
       100% { transform: translateX(${gridW + 220}px); opacity: 0; }
     }
     .meta {
-      animation: metaFade 12s ease infinite;
-    }
-    @keyframes metaFade {
-      0%, 8% { opacity: 0; transform: translateY(6px); }
-      20%, 84% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(6px); }
+      opacity: 1;
     }
   `;
 
@@ -420,16 +416,16 @@ async function renderHeader(mode, t, avatarPixels) {
         <stop offset="100%" stop-color="${t.sweep}" stop-opacity="0"/>
       </linearGradient>
       <clipPath id="nameClip-${mode}">
-        <rect x="${gridX - 10}" y="${gridY - 24}" width="${gridW + 20}" height="${gridH + 48}" rx="8"/>
+        <rect x="${gridX - 10}" y="${gridY - 22}" width="${gridW + 20}" height="${gridH + 44}" rx="8"/>
       </clipPath>
     </defs>
     <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
-    <rect x="${avX - 8}" y="${avY - 8}" width="${avSize + 16}" height="${avSize + 16}" rx="14" fill="${t.panel}" stroke="${t.border}" stroke-width="1"/>
+    <rect x="${avX - 8}" y="${avY - 8}" width="${avW + 16}" height="${avH + 16}" rx="14" fill="${t.panel}" stroke="${t.border}" stroke-width="1"/>
     ${avatarRects}
-    <text x="${gridX}" y="68" font-family="JBMono, monospace" font-size="13" fill="${t.muted}" letter-spacing="1.6">@${escapeXml(config.username)}  //  GITHUB PROFILE</text>
+    <text x="${gridX}" y="70" font-family="JBMono, monospace" font-size="12" fill="${t.muted}" letter-spacing="1.6">${escapeXml(handleLabel)}</text>
     <g clip-path="url(#nameClip-${mode})">
       ${nameRects}
-      <rect class="sweep" x="${gridX}" y="${gridY - 24}" width="180" height="${gridH + 48}" fill="url(#sweepGrad-${mode})"/>
+      <rect class="sweep" x="${gridX}" y="${gridY - 22}" width="180" height="${gridH + 44}" fill="url(#sweepGrad-${mode})"/>
     </g>
     <g class="meta">
       <line x1="${gridX}" y1="${infoY - 22}" x2="${gridX + gridW}" y2="${infoY - 22}" stroke="${t.border}" stroke-width="1"/>
@@ -438,8 +434,8 @@ async function renderHeader(mode, t, avatarPixels) {
         <rect x="0" y="3" width="10" height="10" rx="2" fill="${t.squares[3]}"/>
         <text x="20" y="13" font-family="JBMono, monospace" font-size="14" fill="${t.muted}">${escapeXml(config.location)}</text>
       </g>
-      <rect x="${gridX + gridW - 90}" y="${infoY + 29}" width="90" height="22" rx="6" fill="${t.badgeBg}" stroke="${t.border}" stroke-width="1"/>
-      <text x="${gridX + gridW - 45}" y="${infoY + 44}" text-anchor="middle" font-family="JBMono, monospace" font-size="11" fill="${t.badgeText}">READY</text>
+      <rect x="${gridX + gridW - 86}" y="${infoY + 27}" width="86" height="22" rx="6" fill="${t.badgeBg}" stroke="${t.border}" stroke-width="1"/>
+      <text x="${gridX + gridW - 43}" y="${infoY + 42}" text-anchor="middle" font-family="JBMono, monospace" font-size="11" fill="${t.badgeText}">READY</text>
     </g>
   `;
 
