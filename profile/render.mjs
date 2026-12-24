@@ -991,7 +991,7 @@ function buildReadme() {
 </picture>`;
 
   const linkBtns = config.links
-    .map((l) => `<a href="${l.url}">${pic(`link-${l.id}`, `${l.label} — ${l.value}`, '100%')}</a>`);
+    .map((l) => `<a href="${l.url}">${pic(`link-${l.id}`, `${l.label} — ${l.value}`, '49%')}</a>`);
 
   return `<div align="center">
 
@@ -999,25 +999,15 @@ ${pic('header', `${config.username} — ${config.role}`, '100%')}
 
 ${pic('about', 'About — git log', '100%')}
 
-${pic('stack', 'Tech Stack', '100%')}
+${pic('stack', 'VIBECODE', '100%')}
 
-<table width="100%" cellspacing="0" cellpadding="0" border="0">
-  <tr>
-    <td width="49.2%" valign="top">${pic('stats', 'GitHub Stats', '100%')}</td>
-    <td width="1.6%"></td>
-    <td width="49.2%" valign="top">${pic('languages', 'Languages Breakdown', '100%')}</td>
-  </tr>
-</table>
+${pic('stats', 'GitHub Stats', '49%')}
+${pic('languages', 'Languages Breakdown', '49%')}
 
 ${pic('streak', 'Contribution Streak', '100%')}
 
-<table width="100%" cellspacing="0" cellpadding="0" border="0">
-  <tr>
-    <td width="49.2%" valign="top">${linkBtns[0]}</td>
-    <td width="1.6%"></td>
-    <td width="49.2%" valign="top">${linkBtns[1]}</td>
-  </tr>
-</table>
+${linkBtns[0]}
+${linkBtns[1]}
 
 ${pic('footer', 'git push origin main — Everything up-to-date', '100%')}
 
