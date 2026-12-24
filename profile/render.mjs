@@ -30,10 +30,14 @@ const font700Path = path.join(
   'jetbrains-mono-latin-700-normal.woff2'
 );
 
-const [font400Buf, font700Buf] = await Promise.all([
+const [font400Buf, font700Buf, codexIconBuf, agyIconBuf] = await Promise.all([
   fs.readFile(font400Path),
   fs.readFile(font700Path),
+  fs.readFile(path.join(__dirname, 'icons', 'codex.png')),
+  fs.readFile(path.join(__dirname, 'icons', 'antigravity.png')),
 ]);
+const codexIconUri = `data:image/png;base64,${codexIconBuf.toString('base64')}`;
+const agyIconUri = `data:image/png;base64,${agyIconBuf.toString('base64')}`;
 
 const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
 
@@ -567,11 +571,19 @@ async function renderStack(mode, t) {
     const delay = (idx * 0.1).toFixed(2);
     const iconSvg = getIconSvgInner(tool.icon, t.text, t.card, mode, isCompact);
     if (isCompact) {
+      let iconEl;
+      if (tool.icon === 'codex') {
+        iconEl = `<image x="${x + 28}" y="${y + 28}" width="36" height="36" href="${codexIconUri}"/>`;
+      } else if (tool.icon === 'antigravity') {
+        iconEl = `<image x="${x + 30}" y="${y + 30}" width="32" height="32" href="${agyIconUri}"/>`;
+      } else {
+        iconEl = `<svg x="${x + 32}" y="${y + 32}" width="28" height="28" viewBox="0 0 24 24">${iconSvg}</svg>`;
+      }
       tilesSvg += `
         <g class="tile" style="animation-delay:${delay}s">
           <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.panel}" stroke="${t.border}" stroke-width="1"/>
           <rect x="${x + 20}" y="${y + 20}" width="52" height="52" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
-          <svg x="${x + 32}" y="${y + 32}" width="28" height="28" viewBox="0 0 24 24">${iconSvg}</svg>
+          ${iconEl}
           <text x="${x + 90}" y="${y + 43}" font-family="JBMono, monospace" font-size="18" font-weight="700" fill="${t.text}">${escapeXml(tool.name)}</text>
           <text x="${x + 90}" y="${y + 65}" font-family="JBMono, monospace" font-size="12" fill="${t.muted}">${escapeXml(tool.subtitle || 'AI tool')}</text>
           <rect x="${x + tileW - 30}" y="${y + 40}" width="10" height="10" rx="2.5" fill="${t.squares[4]}"/>
