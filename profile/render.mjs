@@ -573,7 +573,7 @@ async function renderStack(mode, t) {
 }
 
 async function renderStats(mode, t, gh) {
-  const W = 630;
+  const W = 634;
   const H = 320;
   const metrics = [
     { label: 'Commits', value: gh.stats.commits },
@@ -651,7 +651,7 @@ async function renderStats(mode, t, gh) {
 }
 
 async function renderLanguages(mode, t, gh) {
-  const W = 630;
+  const W = 634;
   const H = 320;
   const totalSize = gh.languages.reduce((s, l) => s + l.size, 0) || 1;
   const rawLangs = gh.languages.slice(0, 5).map((l, i) => ({
@@ -890,7 +890,7 @@ async function renderProjectCard(mode, t, proj, idx) {
 }
 
 async function renderLinkCard(mode, t, link) {
-  const W = 630;
+  const W = 634;
   const H = 88;
   const textUsed = `${link.label} ${link.value}`;
   const fontCss = await buildFontFaceCss(textUsed);
@@ -929,21 +929,19 @@ async function renderFooter(mode, t) {
     ${fontCss}
     .fb {
       opacity: 1;
-      animation: fbFill 12s ease-in-out infinite;
+      animation: fbFill 14s ease-in-out infinite;
     }
     @keyframes fbFill {
-      0% { opacity: 0.12; }
-      10%, 84% { opacity: 1; }
-      94%, 100% { opacity: 0.12; }
+      0%, 76%, 94%, 100% { opacity: 1; }
+      83%, 87% { opacity: 0.2; }
     }
     .done-msg {
       opacity: 1;
-      animation: doneFade 12s ease infinite;
+      animation: doneFade 14s ease infinite;
     }
     @keyframes doneFade {
-      0%, 14% { opacity: 0; }
-      24%, 84% { opacity: 1; }
-      94%, 100% { opacity: 0; }
+      0%, 76%, 94%, 100% { opacity: 1; }
+      83%, 88% { opacity: 0.25; }
     }
   `;
 
@@ -966,13 +964,8 @@ function buildReadme() {
   <img alt="${escapeXml(alt)}" src="profile/cards/${name}-dark.svg" width="${width}" />
 </picture>`;
 
-  const projLinks = config.projects
-    .slice(0, 4)
-    .map((p, i) => `<a href="${p.url}">${pic(`project-${i + 1}`, `${p.name} — ${p.description}`, '49%')}</a>`);
-
   const linkBtns = config.links
-    .map((l) => `<a href="${l.url}">${pic(`link-${l.id}`, `${l.label} — ${l.value}`, '49%')}</a>`)
-    .join('\n');
+    .map((l) => `<a href="${l.url}">${pic(`link-${l.id}`, `${l.label} — ${l.value}`, '100%')}</a>`);
 
   return `<div align="center">
 
@@ -982,20 +975,23 @@ ${pic('about', 'About — git log', '100%')}
 
 ${pic('stack', 'Tech Stack', '100%')}
 
-${pic('stats', 'GitHub Stats', '49%')}
-${pic('languages', 'Languages Breakdown', '49%')}
+<table width="100%" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="49.2%" valign="top">${pic('stats', 'GitHub Stats', '100%')}</td>
+    <td width="1.6%"></td>
+    <td width="49.2%" valign="top">${pic('languages', 'Languages Breakdown', '100%')}</td>
+  </tr>
+</table>
 
 ${pic('streak', 'Contribution Streak', '100%')}
 
-${pic('projects-heading', 'Selected Projects', '100%')}
-
-${projLinks[0]}
-${projLinks[1]}
-
-${projLinks[2]}
-${projLinks[3]}
-
-${linkBtns}
+<table width="100%" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="49.2%" valign="top">${linkBtns[0]}</td>
+    <td width="1.6%"></td>
+    <td width="49.2%" valign="top">${linkBtns[1]}</td>
+  </tr>
+</table>
 
 ${pic('footer', 'git push origin main — Everything up-to-date', '100%')}
 
@@ -1027,10 +1023,6 @@ async function main() {
     await push('stats', renderStats(mode, t, gh));
     await push('languages', renderLanguages(mode, t, gh));
     await push('streak', renderStreak(mode, t, gh));
-    await push('projects-heading', renderProjectsHeading(mode, t));
-    for (let i = 0; i < config.projects.slice(0, 4).length; i++) {
-      await push(`project-${i + 1}`, renderProjectCard(mode, t, config.projects[i], i));
-    }
     for (const l of config.links) {
       await push(`link-${l.id}`, renderLinkCard(mode, t, l));
     }

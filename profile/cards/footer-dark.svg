@@ -20,21 +20,19 @@
 
     .fb {
       opacity: 1;
-      animation: fbFill 12s ease-in-out infinite;
+      animation: fbFill 14s ease-in-out infinite;
     }
     @keyframes fbFill {
-      0% { opacity: 0.12; }
-      10%, 84% { opacity: 1; }
-      94%, 100% { opacity: 0.12; }
+      0%, 76%, 94%, 100% { opacity: 1; }
+      83%, 87% { opacity: 0.2; }
     }
     .done-msg {
       opacity: 1;
-      animation: doneFade 12s ease infinite;
+      animation: doneFade 14s ease infinite;
     }
     @keyframes doneFade {
-      0%, 14% { opacity: 0; }
-      24%, 84% { opacity: 1; }
-      94%, 100% { opacity: 0; }
+      0%, 76%, 94%, 100% { opacity: 1; }
+      83%, 88% { opacity: 0.25; }
     }
   
     @media (prefers-reduced-motion: reduce) {

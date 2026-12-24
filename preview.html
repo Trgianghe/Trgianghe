@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trgianghe — GitHub Profile README Preview</title>
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -19,8 +19,9 @@
       color: #121417;
     }
     .bar {
+      width: 100%;
       max-width: 896px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,29 +67,35 @@
       border-color: #121417;
     }
     .readme {
+      width: 100%;
       max-width: 896px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
     }
     .row {
-      display: flex;
-      justify-content: space-between;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px;
     }
-    .row img, .row a {
-      width: 49%;
+    .row > a,
+    .row > img,
+    .readme > img {
       display: block;
-    }
-    .row a img {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      text-decoration: none;
     }
     img {
+      display: block;
       width: 100%;
       height: auto;
-      display: block;
-      border-radius: 14px;
+      max-width: 100%;
     }
   </style>
 </head>
@@ -120,15 +127,6 @@
           ${img('languages', 'Languages', mode)}
         </div>
         ${img('streak', 'Streak', mode)}
-        ${img('projects-heading', 'Projects', mode)}
-        <div class="row">
-          <a href="https://github.com/Trgianghe/CloudPC" target="_blank">${img('project-1', 'CloudPC', mode)}</a>
-          <a href="https://github.com/Trgianghe/Piano" target="_blank">${img('project-2', 'Piano', mode)}</a>
-        </div>
-        <div class="row">
-          <a href="https://github.com/Trgianghe/gimvitri" target="_blank">${img('project-3', 'gimvitri', mode)}</a>
-          <a href="https://github.com/Trgianghe/dragon" target="_blank">${img('project-4', 'dragon', mode)}</a>
-        </div>
         <div class="row">
           <a href="https://github.com/Trgianghe" target="_blank">${img('link-github', 'GitHub', mode)}</a>
           <a href="mailto:truonggiang20vn@gmail.com">${img('link-email', 'Gmail', mode)}</a>
