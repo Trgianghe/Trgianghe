@@ -1,0 +1,117 @@
+{
+  "username": "Trgianghe",
+  "displayName": "TRGIANGHE",
+  "role": "Perfectly imperfect",
+  "location": "Hanoi, Vietnam",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "building clean minimal tools & web experiments",
+      "date": "today"
+    },
+    {
+      "message": "exploring automation, scripts & modern UI craft",
+      "date": "this week"
+    },
+    {
+      "message": "shipped CloudPC & interactive web demos",
+      "date": "recently"
+    },
+    {
+      "message": "init: started the journey — perfectly imperfect",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "HTML5", "icon": "siHtml5" },
+    { "name": "CSS", "icon": "siCss" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "Next.js", "icon": "siNextdotjs" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "Python", "icon": "siPython" },
+    { "name": "Tailwind", "icon": "siTailwindcss" },
+    { "name": "Vite", "icon": "siVite" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "GitHub", "icon": "siGithub" },
+    { "name": "Docker", "icon": "siDocker" },
+    { "name": "Linux", "icon": "siLinux" },
+    { "name": "Figma", "icon": "siFigma" },
+    { "name": "VS Code", "icon": "vscode" }
+  ],
+  "projects": [
+    {
+      "name": "CloudPC",
+      "url": "https://github.com/Trgianghe/CloudPC",
+      "description": "Web-based cloud PC workspace interface built with JavaScript.",
+      "language": "JavaScript",
+      "tags": ["web", "cloud", "ui"]
+    },
+    {
+      "name": "Piano",
+      "url": "https://github.com/Trgianghe/Piano",
+      "description": "Interactive piano project for playing melodies directly on screen.",
+      "language": "HTML",
+      "tags": ["audio", "interactive", "demo"]
+    },
+    {
+      "name": "gimvitri",
+      "url": "https://github.com/Trgianghe/gimvitri",
+      "description": "Lightweight location pinning utility and quick mapping experiment.",
+      "language": "JavaScript",
+      "tags": ["utility", "map", "tool"]
+    },
+    {
+      "name": "dragon",
+      "url": "https://github.com/Trgianghe/dragon",
+      "description": "Creative HTML visual experiment and animated browser showcase.",
+      "language": "HTML",
+      "tags": ["canvas", "animation", "html"]
+    }
+  ],
+  "links": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "value": "github.com/Trgianghe",
+      "url": "https://github.com/Trgianghe",
+      "icon": "siGithub"
+    },
+    {
+      "id": "email",
+      "label": "Gmail",
+      "value": "truonggiang20vn@gmail.com",
+      "url": "mailto:truonggiang20vn@gmail.com",
+      "icon": "siGmail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FAFAFB",
+      "panel": "#F1F3F5",
+      "border": "#E2E5E9",
+      "text": "#121417",
+      "muted": "#5C636C",
+      "accent": "#181B20",
+      "squares": ["#EBEDF0", "#CFD4DA", "#9BA2AC", "#545B64", "#181B20"],
+      "avatarShades": ["#FAFAFB", "#E5E8EC", "#C4C9D0", "#969DA6", "#676E77", "#3B4048", "#14171A"],
+      "badgeBg": "#E9ECEF",
+      "badgeText": "#495057",
+      "sweep": "rgba(255,255,255,0.65)"
+    },
+    "dark": {
+      "card": "#111214",
+      "panel": "#181A1E",
+      "border": "#2A2D32",
+      "text": "#F5F7FA",
+      "muted": "#9BA1A8",
+      "accent": "#F2F4F7",
+      "squares": ["#1B1D21", "#33373E", "#5B616A", "#9DA4AD", "#F2F4F7"],
+      "avatarShades": ["#111214", "#23262B", "#3E424A", "#5F656E", "#888F99", "#BFC5CC", "#F2F4F7"],
+      "badgeBg": "#202328",
+      "badgeText": "#A9B0B8",
+      "sweep": "rgba(255,255,255,0.22)"
+    }
+  }
+}

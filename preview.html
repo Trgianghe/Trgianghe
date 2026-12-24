@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trgianghe — GitHub Profile README Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #0B0C0E;
+      color: #F5F7FA;
+      padding: 28px 20px 60px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    body.light {
+      background: #FFFFFF;
+      color: #121417;
+    }
+    .bar {
+      max-width: 896px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #2A2D32;
+    }
+    body.light .bar {
+      border-bottom-color: #E2E5E9;
+    }
+    .title {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+    .btns {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      font: inherit;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #2A2D32;
+      background: #16181C;
+      color: #F5F7FA;
+      cursor: pointer;
+    }
+    body.light button {
+      border-color: #D8DCE2;
+      background: #F4F6F8;
+      color: #121417;
+    }
+    button.active {
+      background: #F5F7FA;
+      color: #111214;
+      border-color: #F5F7FA;
+    }
+    body.light button.active {
+      background: #121417;
+      color: #FFFFFF;
+      border-color: #121417;
+    }
+    .readme {
+      max-width: 896px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .row img, .row a {
+      width: 49%;
+      display: block;
+    }
+    .row a img {
+      width: 100%;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="title">Trgianghe / README.md — preview (896px GitHub width)</div>
+    <div class="btns">
+      <button id="btn-dark" class="active" onclick="setMode('dark')">Dark</button>
+      <button id="btn-light" onclick="setMode('light')">Light</button>
+    </div>
+  </div>
+
+  <main class="readme" id="readme"></main>
+
+  <script>
+    function img(name, alt, mode) {
+      return `<img src="profile/cards/${name}-${mode}.svg" alt="${alt}" />`;
+    }
+    function setMode(mode) {
+      document.body.classList.toggle('light', mode === 'light');
+      document.getElementById('btn-dark').classList.toggle('active', mode === 'dark');
+      document.getElementById('btn-light').classList.toggle('active', mode === 'light');
+      document.getElementById('readme').innerHTML = `
+        ${img('header', 'Header', mode)}
+        ${img('about', 'About', mode)}
+        ${img('stack', 'Stack', mode)}
+        <div class="row">
+          ${img('stats', 'Stats', mode)}
+          ${img('languages', 'Languages', mode)}
+        </div>
+        ${img('streak', 'Streak', mode)}
+        ${img('projects-heading', 'Projects', mode)}
+        <div class="row">
+          <a href="https://github.com/Trgianghe/CloudPC" target="_blank">${img('project-1', 'CloudPC', mode)}</a>
+          <a href="https://github.com/Trgianghe/Piano" target="_blank">${img('project-2', 'Piano', mode)}</a>
+        </div>
+        <div class="row">
+          <a href="https://github.com/Trgianghe/gimvitri" target="_blank">${img('project-3', 'gimvitri', mode)}</a>
+          <a href="https://github.com/Trgianghe/dragon" target="_blank">${img('project-4', 'dragon', mode)}</a>
+        </div>
+        <div class="row">
+          <a href="https://github.com/Trgianghe" target="_blank">${img('link-github', 'GitHub', mode)}</a>
+          <a href="mailto:truonggiang20vn@gmail.com">${img('link-email', 'Gmail', mode)}</a>
+        </div>
+        ${img('footer', 'Footer', mode)}
+      `;
+    }
+    setMode('dark');
+  </script>
+</body>
+</html>
